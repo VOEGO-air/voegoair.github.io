@@ -61,7 +61,7 @@ else:
     if claude.count("default: false") < 2:
         ERRORS.append("claude-api-validation.yml: both live smoke and paid-call approvals must default to false.")
 
-    secret_line = "ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}"
+    secret_line = "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}"
     if claude.count(secret_line) != 1:
         ERRORS.append("claude-api-validation.yml: the Anthropic secret must be injected exactly once.")
     else:
