@@ -54,11 +54,12 @@ A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título prin
 
 ## Próximas tarefas prioritárias
 
-1. **Verificação externa do domínio:** repetir a checagem HTTP do site e do sitemap em um ambiente com resolução DNS disponível; registrar status HTTP e conteúdo servido.
-2. **Revisão do protótipo visual 2.0:** decidir a integração visual por componentes/seções, sem remover as funcionalidades da homepage atual; corrigir destinos de links, contato, busca e newsletter antes de liberar.
-3. **Supabase:** testar consultas públicas, autenticação administrativa e políticas RLS em condições reais, sem expor credenciais ou dados privados.
-4. **Parceiros e afiliados:** inserir apenas links oficiais fornecidos e conferir a identificação de conteúdo afiliado; não inventar preços, disponibilidade ou comissões.
-5. **Qualidade contínua:** ampliar as verificações de referências e âncoras, revisar acessibilidade em dispositivos móveis e manter os workflows verdes.
+1. **Revisão dos PRs #2 e #3:** ambos permanecem em rascunho e não foram integrados. A validação está aprovada nos commits atualmente registrados, mas qualquer merge continua dependendo de autorização.
+2. **Verificação externa do domínio:** repetir a checagem HTTP do site e do sitemap em um ambiente com resolução DNS disponível; registrar status HTTP e conteúdo servido.
+3. **Revisão do protótipo visual 2.0:** decidir a integração visual por componentes/seções, sem remover as funcionalidades da homepage atual; corrigir destinos de links, contato, busca e newsletter antes de liberar.
+4. **Supabase:** testar consultas públicas, autenticação administrativa e políticas RLS em condições reais, sem expor credenciais ou dados privados.
+5. **Parceiros e afiliados:** inserir apenas links oficiais fornecidos e conferir a identificação de conteúdo afiliado; não inventar preços, disponibilidade ou comissões.
+6. **Qualidade contínua:** ampliar as verificações de referências e âncoras, revisar acessibilidade em dispositivos móveis e manter os workflows verdes.
 
 ## Limites operacionais
 
