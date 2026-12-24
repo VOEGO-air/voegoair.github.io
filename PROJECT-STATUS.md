@@ -52,6 +52,15 @@ Verificações realizadas no HTML do protótipo:
 
 A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título principal. A auditoria identificou que o validador anterior não cobria esse elemento. A correção está no [PR #3](https://github.com/VOEGO-air/voegoair.github.io/pull/3): remove o selo e seus estilos, além de adicionar uma verificação de regressão. O workflow de qualidade passou no [run 51642561557](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51642561557). A alteração permanece em draft e ainda não foi integrada à `main`.
 
+## Auditoria do Supabase — leitura somente
+
+- Projeto `iktcdnqwpkurwnmodfqc`: estado `ACTIVE_HEALTHY`, região `sa-east-1`.
+- As cinco tabelas públicas identificadas estão com RLS habilitado.
+- As políticas de conteúdo permitem leitura pública apenas de registros publicados; operações de escrita exigem `app_metadata.role = admin` e nível de autenticação `aal2`.
+- A tabela `newsletter_subscribers` permite inserção pública somente com consentimento verdadeiro e não possui política pública de leitura.
+- Dados publicados encontrados: 4 destinos, 3 artigos e 0 ofertas. Não criar ofertas fictícias para preencher a página.
+- **Alerta de segurança pendente:** o Supabase reporta `Leaked Password Protection Disabled` (warning). A ativação deve ser feita nas configurações de autenticação do Supabase, com validação do fluxo de login administrativo; não foi alterada nesta auditoria.
+
 ## Próximas tarefas prioritárias
 
 1. **Revisão dos PRs #2 e #3:** ambos permanecem em rascunho e não foram integrados. A validação está aprovada nos commits atualmente registrados, mas qualquer merge continua dependendo de autorização.
