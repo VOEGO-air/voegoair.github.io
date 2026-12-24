@@ -5,9 +5,10 @@ O painel administrativo oficial está em https://voego-air.github.io/admin.html.
 ## 1. Preparar o Supabase Auth
 
 1. Abra o projeto `iktcdnqwpkurwnmodfqc` no Supabase.
-2. Em **Authentication → URL Configuration**, confirme que o Site URL e a lista de Redirect URLs autorizados incluem exatamente `https://voego-air.github.io/admin.html`.
-3. A configuração de allowlist não foi verificada pela auditoria conectada; não considere este item concluído até conferir o Dashboard.
-4. A proteção contra senhas vazadas está desativada no projeto atualmente observado. O Supabase informa que esse recurso requer plano Pro ou superior. Não há upgrade nem habilitação nesta alteração; essa pendência exige aprovação de custo e configuração no painel.
+2. Em **Authentication → URL Configuration**, configure o Site URL como `https://voego-air.github.io/`.
+3. Na lista de Redirect URLs autorizados, inclua a entrada exata `https://voego-air.github.io/admin.html` (sem curingas amplos).
+4. A configuração de allowlist não foi verificada pela auditoria conectada; não considere este item concluído até conferir o Dashboard.
+5. A proteção contra senhas vazadas está desativada no projeto atualmente observado. O Supabase informa que esse recurso requer plano Pro ou superior. Não há upgrade nem habilitação nesta alteração; essa pendência exige aprovação de custo e configuração no painel.
 
 ## 2. Criar a conta administrativa
 
