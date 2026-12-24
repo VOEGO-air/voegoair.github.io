@@ -21,8 +21,8 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 | Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
 | Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
 | Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
-| Pull requests em revisão | 2 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2) e [PR #3 — remoção do selo de manutenção](https://github.com/VOEGO-air/voegoair.github.io/pull/3); ambos ainda sem merge. |
-| Branches identificadas | 4 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme` e `fix/remove-homepage-maintenance-stamp`; todas preservadas. |
+| Pull requests em revisão | 3 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2), [PR #3 — remoção do selo de manutenção](https://github.com/VOEGO-air/voegoair.github.io/pull/3) e [PR #4 — validação de âncoras e e-mails](https://github.com/VOEGO-air/voegoair.github.io/pull/4); nenhum foi integrado. |
+| Branches identificadas | 5 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme`, `fix/remove-homepage-maintenance-stamp` e `test/validate-anchor-and-email-links`; todas preservadas. |
 | `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
 
 ## Estrutura funcional identificada
@@ -52,6 +52,10 @@ Verificações realizadas no HTML do protótipo:
 
 A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título principal. A auditoria identificou que o validador anterior não cobria esse elemento. A correção está no [PR #3](https://github.com/VOEGO-air/voegoair.github.io/pull/3): remove o selo e seus estilos, além de adicionar uma verificação de regressão. O workflow de qualidade passou no [run 51642561557](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51642561557). A alteração permanece em draft e ainda não foi integrada à `main`.
 
+## Ampliação do validador em revisão
+
+O [PR #4](https://github.com/VOEGO-air/voegoair.github.io/pull/4) acrescenta verificações para âncoras internas sem destino e links `mailto:` sem destinatário. O workflow passou no [run 51642826701](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51642826701). A mudança permanece em draft, sem alterar a `main`.
+
 ## Auditoria do Supabase — leitura somente
 
 - Projeto `iktcdnqwpkurwnmodfqc`: estado `ACTIVE_HEALTHY`, região `sa-east-1`.
@@ -63,7 +67,7 @@ A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título prin
 
 ## Próximas tarefas prioritárias
 
-1. **Revisão dos PRs #2 e #3:** ambos permanecem em rascunho e não foram integrados. A validação está aprovada nos commits atualmente registrados, mas qualquer merge continua dependendo de autorização.
+1. **Revisão dos PRs #2, #3 e #4:** permanecem em rascunho e não foram integrados. A validação está aprovada nos commits verificados, mas qualquer merge continua dependendo de autorização.
 2. **Verificação externa do domínio:** repetir a checagem HTTP do site e do sitemap em um ambiente com resolução DNS disponível; registrar status HTTP e conteúdo servido.
 3. **Revisão do protótipo visual 2.0:** decidir a integração visual por componentes/seções, sem remover as funcionalidades da homepage atual; corrigir destinos de links, contato, busca e newsletter antes de liberar.
 4. **Supabase:** testar consultas públicas, autenticação administrativa e políticas RLS em condições reais, sem expor credenciais ou dados privados.
