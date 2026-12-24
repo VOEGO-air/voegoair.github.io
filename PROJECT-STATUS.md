@@ -69,6 +69,20 @@ A auditoria encontrou referências ao domínio antigo `voego-air.vercel.app` nos
 - Dados publicados encontrados: 4 destinos, 3 artigos e 0 ofertas. Não criar ofertas fictícias para preencher a página.
 - **Alerta de segurança pendente:** o Supabase reporta `Leaked Password Protection Disabled` (warning). A ativação deve ser feita nas configurações de autenticação do Supabase, com validação do fluxo de login administrativo; não foi alterada nesta auditoria.
 
+## Compatibilidade de hospedagem — GitHub Pages
+
+A revisão dos arquivos de infraestrutura da branch `main` identificou uma diferença importante entre os provedores:
+
+- O workflow `.github/workflows/pages-deploy.yml` publica os arquivos estáticos diretamente no GitHub Pages.
+- O arquivo `_headers` contém cabeçalhos de segurança, mas esse formato não é aplicado pelo GitHub Pages. Portanto, não considerar HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy ou Permissions-Policy como ativos na hospedagem atual apenas porque estão declarados nesse arquivo.
+- O arquivo `_redirects` contém rotas curtas como `/destinos` e `/admin`, mas esse formato também não é processado pelo GitHub Pages.
+- `vercel.json` e `wrangler.jsonc` são configurações específicas de outros provedores e não alteram o comportamento do deploy GitHub Pages.
+- Auditoria das 13 páginas HTML da `main`: não foram encontrados links internos usando as rotas curtas declaradas em `_redirects`; os links observados apontam para arquivos HTML explícitos. Assim, não há evidência de quebra de navegação atual causada por essas regras inativas.
+
+**Risco e tratamento:** a ausência de cabeçalhos HTTP configuráveis no GitHub Pages reduz as proteções de transporte e enquadramento que estavam descritas nos arquivos de configuração, mas não efetivamente entregues pelo host. Não foi feita alteração de hospedagem nem adicionado proxy/CDN. Manter os links públicos em caminhos explícitos `.html` e tratar os cabeçalhos como pendência de arquitetura, a ser resolvida somente com decisão de hospedagem e validação própria. Não migrar para Vercel ou outro provedor automaticamente.
+
+**Evidências consultadas:** `.github/workflows/pages-deploy.yml`, `_headers`, `_redirects`, `vercel.json`, `wrangler.jsonc`, `robots.txt`, `sitemap.xml` e 13 páginas HTML na `main`. A inspeção foi somente leitura; nenhuma configuração de produção foi modificada.
+
 ## Próximas tarefas prioritárias
 
 1. **Revisão dos PRs #2, #3, #4 e #5:** permanecem em rascunho e não foram integrados. As validações estão aprovadas nos commits verificados; qualquer merge continua dependendo de autorização.
