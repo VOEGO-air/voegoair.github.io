@@ -21,8 +21,8 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 | Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
 | Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
 | Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
-| Pull request de documentação #2 | Aberto em rascunho | [PR #2](https://github.com/VOEGO-air/voegoair.github.io/pull/2), branch `docs/project-status-and-readme`; somente documentação, ainda sem merge. |
-| Branches identificadas após abrir o PR | 3 | `main`, `fix/seo-canonical-new-domain` e `docs/project-status-and-readme`; branches históricas preservadas. |
+| Pull requests em revisão | 2 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2) e [PR #3 — remoção do selo de manutenção](https://github.com/VOEGO-air/voegoair.github.io/pull/3); ambos ainda sem merge. |
+| Branches identificadas | 4 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme` e `fix/remove-homepage-maintenance-stamp`; todas preservadas. |
 | `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
 
 ## Estrutura funcional identificada
@@ -47,6 +47,10 @@ Verificações realizadas no HTML do protótipo:
 - A página não substitui os fluxos existentes de conteúdo, pesquisa, consentimento de análise, newsletter, PWA ou navegação para as páginas atuais.
 
 **Decisão de preservação:** não trocar o `index.html` publicado por esse protótipo nesta etapa. A proposta visual pode ser aproveitada gradualmente, preservando as funções existentes e corrigindo os pontos acima antes de qualquer publicação.
+
+## Correção de experiência em revisão
+
+A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título principal. A auditoria identificou que o validador anterior não cobria esse elemento. A correção está no [PR #3](https://github.com/VOEGO-air/voegoair.github.io/pull/3): remove o selo e seus estilos, além de adicionar uma verificação de regressão. O workflow de qualidade passou no [run 51642561557](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51642561557). A alteração permanece em draft e ainda não foi integrada à `main`.
 
 ## Próximas tarefas prioritárias
 
