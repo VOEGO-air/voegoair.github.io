@@ -7,7 +7,7 @@
 
 ## Situação atual
 
-<badge>PUBLICAÇÃO CONFIRMADA PELO GITHUB ACTIONS</badge>
+**Publicação confirmada pelo GitHub Actions**
 
 A branch `main` está no commit `350eb5cbc363861b626e2289a9f12777909afead`, que integrou a correção de canonical, Open Graph e Schema.org nas oito páginas internas. O workflow do GitHub Pages concluiu com sucesso nesse mesmo commit.
 
@@ -21,8 +21,8 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 | Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
 | Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
 | Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
-| Pull requests abertos na revisão | Nenhum | Consulta ao endpoint de pull requests com estado `open`: lista vazia. |
-| Branches encontradas | 2 | `main` e `fix/seo-canonical-new-domain`; ambas preservadas. |
+| Pull request de documentação #2 | Aberto em rascunho | [PR #2](https://github.com/VOEGO-air/voegoair.github.io/pull/2), branch `docs/project-status-and-readme`; somente documentação, ainda sem merge. |
+| Branches identificadas após abrir o PR | 3 | `main`, `fix/seo-canonical-new-domain` e `docs/project-status-and-readme`; branches históricas preservadas. |
 | `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
 
 ## Estrutura funcional identificada
