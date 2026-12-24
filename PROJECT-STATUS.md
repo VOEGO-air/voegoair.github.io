@@ -122,7 +122,7 @@ A documentação operacional em `ADMIN_SETUP.md` agora descreve os passos necess
 
 A PR #6 adiciona a correção do redirect de recuperação do painel para `https://voego-air.github.io/admin.html`, documenta o Site URL e a Redirect URL separados e protege o smoke test pago da Anthropic. As Actions externas são fixadas em SHAs imutáveis; checkouts não persistem credenciais; o novo `scripts/validate_workflows.py` verifica essas condições e os gates do smoke test.
 
-**Evidências da branch PR #6 (head `94dae8724c24b1eec0fb08f8d215a05343da9b30`):**
+**Evidências da branch PR #6 (head `853ce2f9f0e57d8e19f65a3d3778c486c93f1ef6`):**
 - Site quality checks — run [51652353157](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353157): sucesso.
 - Extension quality and package — run [51652353154](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353154): sucesso.
 - Claude API validation — run [51652353164](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353164): testes unitários passaram; smoke test real ficou ignorado.
@@ -134,11 +134,11 @@ Esses checks validam a branch isoladamente, não a integração. A allowlist rea
 
 | PR | Head atual | Workflows | Checkouts isolados | Actions externas |
 |---|---|---:|---:|---|
-| #2 | `3a09b3e90ee4a257ef9a714ef10c9b5d5cd2bbd9` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
-| #3 | `3b3d648c6fbc9efd3bab623cc3098acce4bdcce7` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
-| #4 | `d83d56724faa74a25616eb511e9be40ec5057585` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
-| #5 | `5b6dcc34df4fd71514eaed523ca2bc5607e587c7` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
-| #6 | `94dae8724c24b1eec0fb08f8d215a05343da9b30` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #2 | `8a37aed4a5511b84af53564cff0e828e804c84d7` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #3 | `0b1dadbe0fa9b8bf8bb82757ac0a31137e5b38bc` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #4 | `af3ad2ee97b8920b6bdcc3d3c400f741836bd2bf` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #5 | `db7d4957d50f4f1047ed29982e534f1d70cc9e3c` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #6 | `853ce2f9f0e57d8e19f65a3d3778c486c93f1ef6` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
 
 Todas as cinco branches possuem:
 - `claude-api-validation.yml` restrito à branch `main`, com aprovações independentes para smoke test e custo; os dois inputs começam false.
@@ -147,3 +147,10 @@ Todas as cinco branches possuem:
 - Nenhuma referência externa de Action sem SHA completo.
 
 A conferência foi feita por leitura dos arquivos GitHub. Ela não executa o validador nem substitui CI. Os commits descritos ainda aguardam CI após a propagação do baseline de segurança; nenhuma PR foi mesclada.
+
+
+## Validação estática individual dos checkouts — 24/12/2026
+
+O verificador `scripts/validate_workflows.py` foi fortalecido para não apenas encontrar a opção de isolamento nas linhas próximas, mas contar no bloco de cada passo se há exatamente um checkout e exatamente uma entrada `persist-credentials: false`. Ausência, repetição ou checkout fora de um passo nomeado geram falha. A regra continua exigindo SHA completo de 40 caracteres em todas as Actions externas.
+
+A nova versão do validador foi propagada para as cinco branches #2–#6. Ela ainda não foi executada em CI; a conferência atual foi somente estrutural por leitura dos YAMLs e não substitui testes.
