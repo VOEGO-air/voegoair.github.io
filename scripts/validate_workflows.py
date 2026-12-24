@@ -17,7 +17,8 @@ if not workflow_files:
     ERRORS.append("No GitHub Actions workflow files were found.")
 
 for path in workflow_files:
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for index, line in enumerate(lines):
         match = re.match(r"^\s*uses:\s*([^\s#]+)", line)
         if not match:
             continue
@@ -26,8 +27,17 @@ for path in workflow_files:
             continue
         if not ACTION_RE.fullmatch(reference):
             ERRORS.append(
-                f"{path.relative_to(ROOT)}:{number}: external action is not pinned to a full commit SHA ({reference})"
+                f"{path.relative_to(ROOT)}:{index + 1}: external action is not pinned to a full commit SHA ({reference})"
             )
+        if reference.startswith("actions/checkout@"):
+            step_options = lines[index + 1:index + 8]
+            if not any(
+                re.match(r"^\s+persist-credentials:\s*false\s*$", option)
+                for option in step_options
+            ):
+                ERRORS.append(
+                    f"{path.relative_to(ROOT)}:{index + 1}: checkout must set persist-credentials: false"
+                )
 
 claude_path = WORKFLOW_DIR / "claude-api-validation.yml"
 if not claude_path.is_file():
@@ -51,7 +61,7 @@ else:
     if claude.count("default: false") < 2:
         ERRORS.append("claude-api-validation.yml: both live smoke and paid-call approvals must default to false.")
 
-    secret_line = "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}"
+    secret_line = "ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}"
     if claude.count(secret_line) != 1:
         ERRORS.append("claude-api-validation.yml: the Anthropic secret must be injected exactly once.")
     else:
@@ -75,5 +85,5 @@ if ERRORS:
 
 print(
     f"Workflow security validation passed: {len(workflow_files)} workflows, "
-    "immutable external Actions, and protected Claude live-smoke approvals."
+    "immutable external Actions, isolated checkout credentials, and protected Claude live-smoke approvals."
 )
