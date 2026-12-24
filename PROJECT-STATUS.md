@@ -128,3 +128,22 @@ A PR #6 adiciona a correção do redirect de recuperação do painel para `https
 - Claude API validation — run [51652353164](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353164): testes unitários passaram; smoke test real ficou ignorado.
 
 Esses checks validam a branch isoladamente, não a integração. A allowlist real de Redirect URLs ainda precisa ser confirmada no Supabase Dashboard; Leaked Password Protection continua pendente por requisito de plano Pro ou superior. Nenhuma chamada paga, alteração Auth, merge ou publicação foi feita.
+
+
+## Verificação consolidada de segurança das branches oficiais — 24/12/2026
+
+| PR | Head atual | Workflows | Checkouts isolados | Actions externas |
+|---|---|---:|---:|---|
+| #2 | `3a09b3e90ee4a257ef9a714ef10c9b5d5cd2bbd9` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #3 | `3b3d648c6fbc9efd3bab623cc3098acce4bdcce7` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #4 | `d83d56724faa74a25616eb511e9be40ec5057585` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #5 | `5b6dcc34df4fd71514eaed523ca2bc5607e587c7` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+| #6 | `94dae8724c24b1eec0fb08f8d215a05343da9b30` | 4 | 5/5 | Todas pinadas em SHA de 40 caracteres |
+
+Todas as cinco branches possuem:
+- `claude-api-validation.yml` restrito à branch `main`, com aprovações independentes para smoke test e custo; os dois inputs começam false.
+- `scripts/validate_workflows.py` conectado ao workflow `site-quality.yml`.
+- `persist-credentials: false` exatamente uma vez em cada checkout.
+- Nenhuma referência externa de Action sem SHA completo.
+
+A conferência foi feita por leitura dos arquivos GitHub. Ela não executa o validador nem substitui CI. Os commits descritos ainda aguardam CI após a propagação do baseline de segurança; nenhuma PR foi mesclada.
