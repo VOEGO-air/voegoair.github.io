@@ -198,6 +198,11 @@ for page in pages:
 
 
 homepage_search = (ROOT / "index.html").read_text(encoding="utf-8")
+
+# Authentication recovery links must remain on the current GitHub Pages host.
+admin_source = (ROOT / "admin.html").read_text(encoding="utf-8")
+if "voego-air.vercel.app" in admin_source:
+    ERRORS.append("admin.html: password recovery must not redirect to the retired Vercel domain")
 if 'role="search"' not in homepage_search or 'aria-label="Pesquisar viagens e serviços"' not in homepage_search:
     ERRORS.append("index.html: search form must expose an accessible search landmark and name")
 

@@ -1,6 +1,6 @@
 "use strict";
 
-const SITE = "https://voego-air.vercel.app";
+const SITE = "https://voego-air.github.io";
 const DESTINATIONS = [
   { id: "lisboa", name: "Lisboa", country: "Portugal", region: "Europa", url: SITE + "/destinos.html" },
   { id: "gramado", name: "Gramado", country: "Brasil", region: "América do Sul", url: SITE + "/destinos.html" },
