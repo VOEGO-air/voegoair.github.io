@@ -85,6 +85,15 @@ A revisão dos arquivos de infraestrutura da branch `main` identificou uma difer
 
 A consulta de segurança somente leitura do Supabase foi repetida em 24/12/2026: o check concluiu com status `complete` e manteve o aviso `auth_leaked_password_protection` (`warning`). A configuração permanece sem alteração. As ferramentas Supabase disponíveis nesta sessão não expõem leitura da allowlist de redirect URLs do Auth; portanto, a autorização de `https://voego-air.github.io/admin.html` continua não verificada.
 
+## Pendências de configuração Auth registradas
+
+A documentação operacional em `ADMIN_SETUP.md` agora descreve os passos necessários para:
+- definir `https://voego-air.github.io` como Site URL do Supabase Auth;
+- autorizar `https://voego-air.github.io/admin.html` na allowlist de Redirect URLs;
+- ativar Leaked Password Protection, caso o plano contratado ofereça o recurso (a documentação Supabase indica Pro ou superior), e validar login/recuperação depois.
+
+**Estado permanece pendente:** não foi possível ler nem alterar a configuração Auth pelo conjunto de ferramentas disponível. O alerta `auth_leaked_password_protection` continua aberto. Nenhuma configuração foi presumida como corrigida.
+
 ## Próximas tarefas prioritárias
 
 1. **Revisão dos PRs #2, #3, #4 e #5:** permanecem em rascunho e não foram integrados. As validações estão aprovadas nos commits verificados; qualquer merge continua dependendo de autorização.
