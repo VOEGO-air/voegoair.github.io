@@ -11,9 +11,9 @@ Este documento reúne os textos e declarações para cadastrar a mesma extensão
 - Idioma principal: Português (Brasil)
 - Público: pessoas que desejam descobrir destinos e organizar informações básicas de uma viagem.
 - Compatibilidade: Google Chrome e Microsoft Edge (Chromium), Manifest V3.
-- Site oficial: https://voego-air.vercel.app/
+- Site oficial: https://voego-air.github.io/
 - Suporte: voegoaircontato@gmail.com
-- Política de privacidade específica da extensão: https://voego-air.vercel.app/extension/privacy.html
+- Política de privacidade específica da extensão: https://voego-air.github.io/extension/privacy.html
 
 ## Descrição curta
 
