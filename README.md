@@ -31,6 +31,7 @@ O painel administrativo fica em `admin.html`. As instruções de provisionamento
 | --- | --- |
 | `assets/` | Identidade visual e recursos estáticos. |
 | `scripts/validate_site.py` | Validação de HTML, acessibilidade, SEO, sitemap, manifest e PWA. |
+| `scripts/validate_workflows.py` | Verifica SHAs imutáveis das Actions, checkout sem persistência de credenciais e gates de smoke test pago. |
 | `.github/workflows/` | Validação contínua, deploy Pages e verificações específicas. |
 | `extension/` | Extensão de navegador e empacotamento. |
 | `agent-runtime-claude/` | Cliente Claude isolado, testes unitários e smoke test opcional. |
@@ -68,7 +69,7 @@ npm test
 - **Site quality checks:** executa `scripts/validate_site.py` em pushes para `main` e em pull requests direcionados a `main`.
 - **GitHub Pages:** publica o conteúdo estático em pushes para `main`; também pode ser executado manualmente.
 - **Extension quality and package:** valida o manifesto e o JavaScript e gera um artefato ZIP.
-- **Claude API validation:** executa testes unitários em alterações do runtime. O smoke test real da API é opcional, exige acionamento manual explícito e pode gerar cobrança.
+- **Claude API validation:** executa testes unitários em alterações do runtime. O smoke test real da API é manual, restrito à `main`, desativado por padrão e exige confirmações independentes de execução e custo; o segredo só é injetado na etapa final.
 
 A branch `main` é a fonte da publicação. Faça alterações em branches separadas e use pull requests para revisão.
 
