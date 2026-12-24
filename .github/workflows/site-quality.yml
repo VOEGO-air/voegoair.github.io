@@ -22,3 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Validate HTML references and deployment configuration
         run: python scripts/validate_site.py
+      - name: Validate workflow security and immutable action references
+        run: python scripts/validate_workflows.py
