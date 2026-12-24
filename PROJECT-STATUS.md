@@ -37,16 +37,16 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 
 ## Revisão do arquivo enviado — VOEGO-AIR-2.0.zip
 
-O ZIP contém apenas `index.html` e `README.txt`. Foi tratado como protótipo independente, não como substituição automática da homepage em produção.
+O ZIP original continha apenas `index.html` e `README.txt`. Foi tratado como protótipo independente, não como substituição automática da homepage em produção.
 
-Verificações realizadas no HTML do protótipo:
-- Os links `#privacidade` e `#termos` não possuem elementos de destino correspondentes.
-- O link de contato é `mailto:`, sem endereço configurado.
-- Os formulários de busca e newsletter são demonstrativos e não enviam nem consultam dados.
-- O README do protótipo solicita configurar links oficiais de parceiros, contato real e páginas legais completas.
-- A página não substitui os fluxos existentes de conteúdo, pesquisa, consentimento de análise, newsletter, PWA ou navegação para as páginas atuais.
+Na primeira auditoria foram encontrados links de privacidade/termos sem destino, um link de contato sem endereço e formulários demonstrativos. Foi preparada uma cópia revisada, sem alterar a produção:
+- Links de privacidade e termos agora apontam para as páginas oficiais já publicadas.
+- Contato utiliza o endereço público já cadastrado pela VOEGO AIR.
+- Incluído `validate_prototype.py`, verificador local de IDs, âncoras, imagens sem alt e links de e-mail vazios.
+- README atualizado para explicar como testar e quais recursos permanecem demonstrativos.
+- Validação local aprovada; os formulários ainda não consultam serviços nem armazenam inscrições.
 
-**Decisão de preservação:** não trocar o `index.html` publicado por esse protótipo nesta etapa. A proposta visual pode ser aproveitada gradualmente, preservando as funções existentes e corrigindo os pontos acima antes de qualquer publicação.
+**Artefato revisado:** `VOEGO-AIR-2.0-REVISAO.zip`, preparado nesta sessão. A proposta continua independente e não foi publicada. A homepage atual mantém suas integrações e fluxos existentes.
 
 ## Correção de experiência em revisão
 
