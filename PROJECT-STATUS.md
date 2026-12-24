@@ -21,8 +21,8 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 | Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
 | Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
 | Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
-| Pull requests em revisão | 3 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2), [PR #3 — remoção do selo de manutenção](https://github.com/VOEGO-air/voegoair.github.io/pull/3) e [PR #4 — validação de âncoras e e-mails](https://github.com/VOEGO-air/voegoair.github.io/pull/4); nenhum foi integrado. |
-| Branches identificadas | 5 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme`, `fix/remove-homepage-maintenance-stamp` e `test/validate-anchor-and-email-links`; todas preservadas. |
+| Pull requests em revisão | 4 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2), [PR #3 — remoção do selo](https://github.com/VOEGO-air/voegoair.github.io/pull/3), [PR #4 — validador](https://github.com/VOEGO-air/voegoair.github.io/pull/4) e [PR #5 — links oficiais da extensão](https://github.com/VOEGO-air/voegoair.github.io/pull/5); nenhum foi integrado. |
+| Branches identificadas | 6 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme`, `fix/remove-homepage-maintenance-stamp`, `test/validate-anchor-and-email-links` e `fix/extension-official-domain`; todas preservadas. |
 | `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
 
 ## Estrutura funcional identificada
@@ -56,6 +56,10 @@ A homepage da `main` ainda exibe o texto “MANUTENÇÃO” sobre o título prin
 
 O [PR #4](https://github.com/VOEGO-air/voegoair.github.io/pull/4) acrescenta verificações para âncoras internas sem destino e links `mailto:` sem destinatário. O workflow passou no [run 51642826701](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51642826701). A mudança permanece em draft, sem alterar a `main`.
 
+## Correção da extensão em revisão
+
+A auditoria encontrou referências ao domínio antigo `voego-air.vercel.app` nos atalhos da extensão, na política de privacidade da extensão e nos textos da loja. O [PR #5](https://github.com/VOEGO-air/voegoair.github.io/pull/5) atualiza todos esses endereços para `https://voego-air.github.io/` e faz o build falhar caso o domínio antigo reapareça. O primeiro workflow de pacote passou no [run 51644627641](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51644627641); execuções adicionais dos commits seguintes ainda estão sendo verificadas. O PR permanece em draft e não foi integrado.
+
 ## Auditoria do Supabase — leitura somente
 
 - Projeto `iktcdnqwpkurwnmodfqc`: estado `ACTIVE_HEALTHY`, região `sa-east-1`.
@@ -67,7 +71,7 @@ O [PR #4](https://github.com/VOEGO-air/voegoair.github.io/pull/4) acrescenta ver
 
 ## Próximas tarefas prioritárias
 
-1. **Revisão dos PRs #2, #3 e #4:** permanecem em rascunho e não foram integrados. A validação está aprovada nos commits verificados, mas qualquer merge continua dependendo de autorização.
+1. **Revisão dos PRs #2, #3, #4 e #5:** permanecem em rascunho e não foram integrados. As validações estão aprovadas nos commits verificados; qualquer merge continua dependendo de autorização.
 2. **Verificação externa do domínio:** repetir a checagem HTTP do site e do sitemap em um ambiente com resolução DNS disponível; registrar status HTTP e conteúdo servido.
 3. **Revisão do protótipo visual 2.0:** decidir a integração visual por componentes/seções, sem remover as funcionalidades da homepage atual; corrigir destinos de links, contato, busca e newsletter antes de liberar.
 4. **Supabase:** testar consultas públicas, autenticação administrativa e políticas RLS em condições reais, sem expor credenciais ou dados privados.
