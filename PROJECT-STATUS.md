@@ -58,7 +58,7 @@ O [PR #4](https://github.com/VOEGO-air/voegoair.github.io/pull/4) acrescenta ver
 
 ## Correção da extensão em revisão
 
-A auditoria encontrou referências ao domínio antigo `voego-air.vercel.app` nos atalhos da extensão, na política de privacidade da extensão e nos textos da loja. O [PR #5](https://github.com/VOEGO-air/voegoair.github.io/pull/5) atualiza todos esses endereços para `https://voego-air.github.io/` e faz o build falhar caso o domínio antigo reapareça. O primeiro workflow de pacote passou no [run 51644627641](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51644627641); execuções adicionais dos commits seguintes ainda estão sendo verificadas. O PR permanece em draft e não foi integrado.
+A auditoria encontrou referências ao domínio antigo `voego-air.vercel.app` nos atalhos da extensão, na política de privacidade da extensão e nos textos da loja. O [PR #5](https://github.com/VOEGO-air/voegoair.github.io/pull/5) atualiza esses endereços para `https://voego-air.github.io/`, corrige também o redirecionamento de recuperação de senha do painel administrativo para o host atual e adiciona verificações para impedir regressões. O workflow de qualidade do site passou no [run 51644792279](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51644792279) e o pacote da extensão passou no [run 51644792226](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51644792226). Ainda é necessário confirmar que o domínio GitHub Pages está autorizado na lista de URLs de redirecionamento do Supabase Auth; essa configuração não foi alterada nesta etapa. O PR permanece em draft e não foi integrado.
 
 ## Auditoria do Supabase — leitura somente
 
