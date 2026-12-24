@@ -21,8 +21,8 @@ A confirmação acima se refere ao resultado do workflow de publicação. A aber
 | Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
 | Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
 | Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
-| Pull requests em revisão | 4 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2), [PR #3 — remoção do selo](https://github.com/VOEGO-air/voegoair.github.io/pull/3), [PR #4 — validador](https://github.com/VOEGO-air/voegoair.github.io/pull/4) e [PR #5 — links oficiais da extensão](https://github.com/VOEGO-air/voegoair.github.io/pull/5); nenhum foi integrado. |
-| Branches identificadas | 6 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme`, `fix/remove-homepage-maintenance-stamp`, `test/validate-anchor-and-email-links` e `fix/extension-official-domain`; todas preservadas. |
+| Pull requests em revisão | 5 drafts | [PR #2 — documentação](https://github.com/VOEGO-air/voegoair.github.io/pull/2), [PR #3 — remoção do selo](https://github.com/VOEGO-air/voegoair.github.io/pull/3), [PR #4 — validador](https://github.com/VOEGO-air/voegoair.github.io/pull/4), [PR #5 — links oficiais da extensão](https://github.com/VOEGO-air/voegoair.github.io/pull/5) e [PR #6 — segurança de workflows e recuperação](https://github.com/VOEGO-air/voegoair.github.io/pull/6); todas permanecem draft. |
+| Branches identificadas | 7 | `main`, `fix/seo-canonical-new-domain`, `docs/project-status-and-readme`, `fix/remove-homepage-maintenance-stamp`, `test/validate-anchor-and-email-links`, `fix/extension-official-domain` e `security/pin-actions-and-gate-live-smoke`; todas preservadas. |
 | `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
 
 ## Estrutura funcional identificada
@@ -116,3 +116,15 @@ A documentação operacional em `ADMIN_SETUP.md` agora descreve os passos necess
 - **24/12/2026:** PR #1 integrado; oito páginas internas passaram a utilizar o domínio oficial `https://voego-air.github.io/` em canonical, Open Graph e Schema.org.
 - **24/12/2026:** validação e deploy do GitHub Pages concluídos com sucesso no commit `350eb5c`.
 - **24/12/2026:** auditoria inicial do protótipo `VOEGO-AIR-2.0.zip`; protótipo preservado como referência, sem substituir a homepage em produção.
+
+
+## Correção de segurança do painel e workflows — PR #6
+
+A PR #6 adiciona a correção do redirect de recuperação do painel para `https://voego-air.github.io/admin.html`, documenta o Site URL e a Redirect URL separados e protege o smoke test pago da Anthropic. As Actions externas são fixadas em SHAs imutáveis; checkouts não persistem credenciais; o novo `scripts/validate_workflows.py` verifica essas condições e os gates do smoke test.
+
+**Evidências da branch PR #6 (head `94dae8724c24b1eec0fb08f8d215a05343da9b30`):**
+- Site quality checks — run [51652353157](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353157): sucesso.
+- Extension quality and package — run [51652353154](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353154): sucesso.
+- Claude API validation — run [51652353164](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51652353164): testes unitários passaram; smoke test real ficou ignorado.
+
+Esses checks validam a branch isoladamente, não a integração. A allowlist real de Redirect URLs ainda precisa ser confirmada no Supabase Dashboard; Leaked Password Protection continua pendente por requisito de plano Pro ou superior. Nenhuma chamada paga, alteração Auth, merge ou publicação foi feita.
