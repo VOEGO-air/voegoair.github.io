@@ -1,0 +1,71 @@
+# Estado do projeto — VOEGO AIR
+
+**Última revisão:** 24/12/2026  
+**Repositório:** [VOEGO-air/voegoair.github.io](https://github.com/VOEGO-air/voegoair.github.io)  
+**Site configurado:** https://voego-air.github.io/  
+**Branch de produção:** `main`
+
+## Situação atual
+
+<badge>PUBLICAÇÃO CONFIRMADA PELO GITHUB ACTIONS</badge>
+
+A branch `main` está no commit `350eb5cbc363861b626e2289a9f12777909afead`, que integrou a correção de canonical, Open Graph e Schema.org nas oito páginas internas. O workflow do GitHub Pages concluiu com sucesso nesse mesmo commit.
+
+A confirmação acima se refere ao resultado do workflow de publicação. A abertura HTTP do domínio não pôde ser validada nesta sessão porque o ambiente de execução não conseguiu resolver o DNS do endereço; isso não é evidência de indisponibilidade do site.
+
+## Evidências verificadas
+
+| Verificação | Resultado | Evidência |
+| --- | --- | --- |
+| PR #1 — alinhamento do domínio SEO | Integrado | [PR #1](https://github.com/VOEGO-air/voegoair.github.io/pull/1), merge commit `350eb5cbc363861b626e2289a9f12777909afead`. |
+| Validação do site na `main` | Sucesso | [Workflow #51641815468](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815468), todos os passos do job concluídos. |
+| Deploy do GitHub Pages na `main` | Sucesso | [Workflow #51641815437](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641815437), build e deploy concluídos. |
+| Validação da branch de correção | Sucesso | [Workflow #51641378197](https://github.com/VOEGO-air/voegoair.github.io/actions/runs/51641378197). |
+| Pull requests abertos na revisão | Nenhum | Consulta ao endpoint de pull requests com estado `open`: lista vazia. |
+| Branches encontradas | 2 | `main` e `fix/seo-canonical-new-domain`; ambas preservadas. |
+| `PROJECT-STATUS.md` | Criado nesta alteração | Este arquivo. |
+
+## Estrutura funcional identificada
+
+- Páginas públicas: início, destinos, viagens, ofertas, VOEGO Digital, guias, sobre, privacidade e termos.
+- Painel administrativo em `admin.html`, com Supabase Auth e verificação de papel administrativo.
+- Conteúdo público carregado do Supabase, incluindo destinos, ofertas, artigos e configurações.
+- PWA com manifest e service worker.
+- Extensão de navegador em `extension/`.
+- Runtime Claude em `agent-runtime-claude/`, com testes unitários e smoke test pago opcional.
+- Validador estático em `scripts/validate_site.py`.
+
+## Revisão do arquivo enviado — VOEGO-AIR-2.0.zip
+
+O ZIP contém apenas `index.html` e `README.txt`. Foi tratado como protótipo independente, não como substituição automática da homepage em produção.
+
+Verificações realizadas no HTML do protótipo:
+- Os links `#privacidade` e `#termos` não possuem elementos de destino correspondentes.
+- O link de contato é `mailto:`, sem endereço configurado.
+- Os formulários de busca e newsletter são demonstrativos e não enviam nem consultam dados.
+- O README do protótipo solicita configurar links oficiais de parceiros, contato real e páginas legais completas.
+- A página não substitui os fluxos existentes de conteúdo, pesquisa, consentimento de análise, newsletter, PWA ou navegação para as páginas atuais.
+
+**Decisão de preservação:** não trocar o `index.html` publicado por esse protótipo nesta etapa. A proposta visual pode ser aproveitada gradualmente, preservando as funções existentes e corrigindo os pontos acima antes de qualquer publicação.
+
+## Próximas tarefas prioritárias
+
+1. **Verificação externa do domínio:** repetir a checagem HTTP do site e do sitemap em um ambiente com resolução DNS disponível; registrar status HTTP e conteúdo servido.
+2. **Revisão do protótipo visual 2.0:** decidir a integração visual por componentes/seções, sem remover as funcionalidades da homepage atual; corrigir destinos de links, contato, busca e newsletter antes de liberar.
+3. **Supabase:** testar consultas públicas, autenticação administrativa e políticas RLS em condições reais, sem expor credenciais ou dados privados.
+4. **Parceiros e afiliados:** inserir apenas links oficiais fornecidos e conferir a identificação de conteúdo afiliado; não inventar preços, disponibilidade ou comissões.
+5. **Qualidade contínua:** ampliar as verificações de referências e âncoras, revisar acessibilidade em dispositivos móveis e manter os workflows verdes.
+
+## Limites operacionais
+
+- Não fazer merge de novos pull requests sem autorização.
+- Não realizar publicação manual ou alterar configurações de produção sem autorização.
+- Não executar chamadas pagas à API Claude sem autorização expressa.
+- Não remover repositórios, branches ou histórico antigo.
+- Não declarar uma verificação concluída sem evidência reproduzível.
+
+## Histórico recente
+
+- **24/12/2026:** PR #1 integrado; oito páginas internas passaram a utilizar o domínio oficial `https://voego-air.github.io/` em canonical, Open Graph e Schema.org.
+- **24/12/2026:** validação e deploy do GitHub Pages concluídos com sucesso no commit `350eb5c`.
+- **24/12/2026:** auditoria inicial do protótipo `VOEGO-AIR-2.0.zip`; protótipo preservado como referência, sem substituir a homepage em produção.
