@@ -18,6 +18,10 @@ if not workflow_files:
 
 for path in workflow_files:
     lines = path.read_text(encoding="utf-8").splitlines()
+    step_starts = [
+        index for index, line in enumerate(lines)
+        if re.match(r"^\s+-\s+name:\s*", line)
+    ]
     for index, line in enumerate(lines):
         match = re.match(r"^\s*uses:\s*([^\s#]+)", line)
         if not match:
@@ -30,13 +34,27 @@ for path in workflow_files:
                 f"{path.relative_to(ROOT)}:{index + 1}: external action is not pinned to a full commit SHA ({reference})"
             )
         if reference.startswith("actions/checkout@"):
-            step_options = lines[index + 1:index + 8]
-            if not any(
-                re.match(r"^\s+persist-credentials:\s*false\s*$", option)
-                for option in step_options
-            ):
+            starts = [item for item in step_starts if item <= index]
+            if not starts:
                 ERRORS.append(
-                    f"{path.relative_to(ROOT)}:{index + 1}: checkout must set persist-credentials: false"
+                    f"{path.relative_to(ROOT)}:{index + 1}: checkout must be inside a named workflow step"
+                )
+                continue
+            step_start = starts[-1]
+            next_steps = [item for item in step_starts if item > step_start]
+            step_end = next_steps[0] if next_steps else len(lines)
+            step_block = lines[step_start:step_end]
+            checkout_count = sum(
+                1 for entry in step_block
+                if re.match(r"^\s+uses:\s*actions/checkout@", entry)
+            )
+            persist_count = sum(
+                1 for entry in step_block
+                if re.match(r"^\s+persist-credentials:\s*false\s*$", entry)
+            )
+            if checkout_count != 1 or persist_count != 1:
+                ERRORS.append(
+                    f"{path.relative_to(ROOT)}:{index + 1}: each checkout step must have exactly one persist-credentials: false"
                 )
 
 claude_path = WORKFLOW_DIR / "claude-api-validation.yml"
