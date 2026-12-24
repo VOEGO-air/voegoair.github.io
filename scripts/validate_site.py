@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -166,6 +167,13 @@ for page in pages:
             if current > previous + 1:
                 ERRORS.append(f"{page.name}: heading hierarchy skips from h{previous} to h{current}")
     for reference in parser.links:
+        parsed_reference = urlsplit(reference)
+        if reference.startswith("#") and parsed_reference.fragment:
+            fragment = unquote(parsed_reference.fragment)
+            if fragment not in parser.ids:
+                ERRORS.append(f"{page.name}: broken in-page anchor '#{fragment}'")
+        if parsed_reference.scheme.lower() == "mailto" and not parsed_reference.path.strip():
+            ERRORS.append(f"{page.name}: mailto link has no recipient ('{reference}')")
         target = resolve_local(reference)
         if target is not None and not target.exists():
             ERRORS.append(f"{page.name}: broken local reference '{reference}'")
@@ -322,6 +330,40 @@ try:
         ERRORS.append("service-worker.js: app shell must respect the deployment subpath")
 except OSError as exc:
     ERRORS.append(f"service-worker.js: cannot read service worker ({exc})")
+
+
+# Administrative authentication and public-client secret regression checks.
+admin_path = ROOT / "admin.html"
+try:
+    admin_source = admin_path.read_text(encoding="utf-8")
+    if "user?.app_metadata?.role!=='admin'" not in admin_source:
+        ERRORS.append("admin.html: administrative authorization must use app_metadata.role")
+    if "user_metadata" in admin_source:
+        ERRORS.append("admin.html: user-editable user_metadata must never authorize administrators")
+    if "db.auth.mfa.getAuthenticatorAssuranceLevel()" not in admin_source or "currentLevel!=='aal2'" not in admin_source:
+        ERRORS.append("admin.html: administrative access must enforce an aal2 MFA session")
+    if "resetPasswordForEmail" not in admin_source or "redirectTo:" not in admin_source:
+        ERRORS.append("admin.html: password recovery must define an explicit redirect destination")
+except OSError as exc:
+    ERRORS.append(f"admin.html: cannot read administrative authentication page ({exc})")
+
+secret_patterns = (
+    re.compile(r"(?i)\bservice_role\b"),
+    re.compile(r"(?i)\bSUPABASE_SERVICE_ROLE_KEY\b"),
+    re.compile(r"\bsb_secret_[A-Za-z0-9_-]{10,}\b"),
+)
+for source_file in sorted(ROOT.rglob("*")):
+    if not source_file.is_file() or source_file.suffix.lower() not in {".html", ".js", ".mjs"}:
+        continue
+    try:
+        client_source = source_file.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError) as exc:
+        ERRORS.append(f"{source_file.relative_to(ROOT)}: cannot inspect client source ({exc})")
+        continue
+    for pattern in secret_patterns:
+        if pattern.search(client_source):
+            ERRORS.append(f"{source_file.relative_to(ROOT)}: privileged Supabase key material must not appear in client code")
+            break
 
 if ERRORS:
     print("VOEGO AIR validation failed:")
