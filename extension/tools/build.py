@@ -63,6 +63,11 @@ def main():
         (icons / f"icon{size}.png").write_bytes(make_icon(size))
     manifest_path = ROOT / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Keep every extension entry point aligned with the official GitHub Pages domain.
+    for relative in ("popup.js", "popup.html", "privacy.html", "STORE_LISTING.md"):
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        if "voego-air.vercel.app" in source or "https://voego-air.github.io" not in source:
+            raise SystemExit(f"Domínio oficial ausente ou domínio antigo encontrado em extension/{relative}")
     for key, size in (("16", 16), ("32", 32), ("48", 48), ("128", 128)):
         icon_path = icons / f"icon{size}.png"
         if not icon_path.is_file() or icon_path.stat().st_size < 70:
