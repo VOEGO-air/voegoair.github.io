@@ -8,7 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = "https://jamesalifhh-cmyk.github.io/VOEGO-AIR"
+BASE_URL = "https://voego-air.github.io"
 PUBLIC_PAGES = {
     "index.html", "destinos.html", "viagens.html", "ofertas.html",
     "digital.html", "guias.html", "sobre.html", "privacidade.html", "termos.html",
@@ -118,11 +118,7 @@ def resolve_local(reference):
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
     path = unquote(parsed.path)
-    if path == "/VOEGO-AIR":
-        path = "/"
-    elif path.startswith("/VOEGO-AIR/"):
-        path = path[len("/VOEGO-AIR"):]
-    if path in ROUTES:
+        if path in ROUTES:
         return ROOT / ROUTES[path]
     candidate = ROOT / path.lstrip("/")
     if path.endswith("/"):
