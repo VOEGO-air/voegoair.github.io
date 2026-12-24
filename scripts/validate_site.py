@@ -118,7 +118,7 @@ def resolve_local(reference):
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
     path = unquote(parsed.path)
-        if path in ROUTES:
+    if path in ROUTES:
         return ROOT / ROUTES[path]
     candidate = ROOT / path.lstrip("/")
     if path.endswith("/"):
@@ -235,7 +235,7 @@ try:
     for node in tree.findall(".//sm:loc", namespace):
         raw_url = (node.text or "").strip()
         url = urlsplit(raw_url)
-        if url.scheme != "https" or url.hostname != "jamesalifhh-cmyk.github.io":
+        if url.scheme != "https" or url.hostname != "voego-air.github.io":
             ERRORS.append(f"sitemap.xml: unexpected URL '{raw_url}'")
             continue
         target = resolve_local(url.path)
